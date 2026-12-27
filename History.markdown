@@ -1,5 +1,9 @@
 ## HEAD
 
+### Bug Fixes
+
+  * Exclude future collection documents from the sitemap when Jekyll does not publish them.
+
 ### Minor Enhancements
 
   * Add XML file type to INCLUDED_EXTENSIONS (#258)

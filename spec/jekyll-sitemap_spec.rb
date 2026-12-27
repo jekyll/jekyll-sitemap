@@ -60,6 +60,20 @@ describe(Jekyll::JekyllSitemap) do
       expect(contents).to_not match %r!<loc>http://example\.org/other_things/test2\.html</loc>!
     end
 
+    it "omits future collection documents that Jekyll does not publish" do
+      expect(File.exist?(dest_dir("my_collection", "future.html"))).to be(false)
+      expect(contents).not_to include("http://example.org/my_collection/future.html")
+    end
+
+    context "with future documents enabled" do
+      let(:config) { Jekyll.configuration(overrides.merge("future" => true)) }
+
+      it "includes future collection documents that Jekyll publishes" do
+        expect(File.exist?(dest_dir("my_collection", "future.html"))).to be(true)
+        expect(contents).to include("http://example.org/my_collection/future.html")
+      end
+    end
+
     it "remove 'index.html' for directory custom permalinks" do
       expect(contents).to match %r!<loc>http://example\.org/permalink/</loc>!
     end
