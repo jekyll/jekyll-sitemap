@@ -3,6 +3,14 @@
 require "fileutils"
 
 module Jekyll
+  module SitemapFilters
+    def sitemap_writable_documents(documents)
+      documents.select(&:write?)
+    end
+  end
+
+  Liquid::Template.register_filter(SitemapFilters)
+
   class JekyllSitemap < Jekyll::Generator
     safe true
     priority :lowest
